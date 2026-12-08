@@ -1,0 +1,42 @@
+name: Paquete para Windows
+
+# Arma un .zip listo para copiar a la PC de la tienda:
+# pocketbase.exe + la app compilada + esquema + datos de ejemplo.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  POCKETBASE_VERSION: "0.40.6"
+
+jobs:
+  paquete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Compilar la app
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          npm run build:demo
+      - name: Descargar PocketBase para Windows
+        run: |
+          curl -sL -o pb.zip "https://github.com/pocketbase/pocketbase/releases/download/v${POCKETBASE_VERSION}/pocketbase_${POCKETBASE_VERSION}_windows_amd64.zip"
+          unzip -o pb.zip pocketbase.exe -d pocketbase
+      - name: Armar carpeta
+        run: |
+          mkdir -p salida/inventario
+          cp -r pocketbase/pocketbase.exe pocketbase/iniciar.bat pocketbase/pb_public pocketbase/pb_migrations pocketbase/pb_hooks salida/inventario/
+          cp web/dist-demo/index.html salida/demo-sin-servidor.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inventario-windows
+          path: salida/

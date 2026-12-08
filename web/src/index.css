@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Colores: --pri, --acc y --ale se calculan del logo de la tienda (ver ui/paleta.ts). */
+:root {
+  color-scheme: light dark;
+  /* Colores de la marca (se reemplazan con los de la tienda, ver ui/paleta.ts). */
+  --pri: #1d2127;
+  --acc: #1f9e8f;
+  --ale: #d6405f;
+  --sobre-pri: #fff;
+  --sobre-acc: #fff;
+  --sobre-ale: #fff;
+  /* Modo claro y modo oscuro. */
+  --fondo: light-dark(#f3f4f2, #111316);
+  --tarjeta: light-dark(#ffffff, #1a1d22);
+  --tinta: light-dark(#15181c, #eceef1);
+  --mute: light-dark(#5b636c, #9aa3ad);
+  --linea: light-dark(#e2e4e1, #2a2f37);
+  --suave: light-dark(color-mix(in oklab, var(--acc) 12%, white), color-mix(in oklab, var(--acc) 16%, #1a1d22));
+  /* En oscuro, el color principal se aclara un poco para que se distinga del fondo. */
+  --pri-sup: light-dark(var(--pri), color-mix(in oklab, var(--pri), white 13%));
+  --marca: light-dark(var(--pri), var(--acc));
+}
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="oscuro"] { color-scheme: dark; }
+
+@theme inline {
+  --color-pri: var(--pri-sup);
+  --color-marca: var(--marca);
+  --color-acc: var(--acc);
+  --color-ale: var(--ale);
+  --color-ok: #2f8f5b;
+  --color-sobre-pri: var(--sobre-pri);
+  --color-sobre-acc: var(--sobre-acc);
+  --color-sobre-ale: var(--sobre-ale);
+  --color-fondo: var(--fondo);
+  --color-tarjeta: var(--tarjeta);
+  --color-tinta: var(--tinta);
+  --color-mute: var(--mute);
+  --color-linea: var(--linea);
+  --color-suave: var(--suave);
+  --font-titulo: Archivo, system-ui, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-fondo text-tinta font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-titulo leading-tight; text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+}
+
+@utility tarjeta { @apply bg-tarjeta border border-linea rounded-[18px] p-4; }
+@utility cifra { @apply font-titulo font-extrabold leading-none whitespace-nowrap; font-size: clamp(28px, 6vw, 40px); font-variant-numeric: tabular-nums; }
+@utility num { font-variant-numeric: tabular-nums; }
+@utility boton { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold min-h-11 transition active:scale-[.98]; }
+@utility boton-pri { @apply boton bg-pri text-sobre-pri; }
+@utility boton-acc { @apply boton bg-acc text-sobre-acc; }
+@utility boton-suave { @apply boton bg-suave text-tinta; }
+@utility campo { @apply w-full rounded-xl border border-linea bg-tarjeta px-3.5 py-2.5 min-h-11 text-base outline-none focus:border-acc; }
+@utility etiqueta { @apply text-sm text-mute; }
+@utility chip { @apply rounded-full border border-linea bg-tarjeta px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap; }
+@utility chip-on { @apply bg-pri text-sobre-pri border-pri; }
+@utility kbd { @apply inline-block rounded-md border border-current/30 px-1.5 text-xs font-semibold opacity-80; }
+
+@media print {
+  .no-imprimir { display: none !important; }
+  body { background: #fff; }
+}
