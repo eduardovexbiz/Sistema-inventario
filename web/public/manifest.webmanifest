@@ -1,9 +1,9 @@
 {
-  "name": "Inventario",
-  "short_name": "Inventario",
+  "name": "Ferretería Infinito",
+  "short_name": "Infinito",
   "start_url": "./#/inicio",
   "display": "standalone",
   "background_color": "#f4f1ea",
-  "theme_color": "#0e3a4f",
+  "theme_color": "#1c1f26",
   "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

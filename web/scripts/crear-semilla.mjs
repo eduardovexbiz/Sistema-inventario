@@ -1,52 +1,58 @@
-// Datos de ejemplo de la tienda ficticia Morrocoy. Uso: node scripts/crear-semilla.mjs > src/data/semilla.json
+// Datos de ejemplo del prototipo de Ferretería Infinito. Uso: node scripts/crear-semilla.mjs > src/data/semilla.json
 const id = (p, n) => p + String(n).padStart(15 - p.length, "0");
 const cats = [
-  ["Aceites", "Vehículos > Lubricantes y aceites"],
-  ["Filtros", "Vehículos > Repuestos > Filtros"],
-  ["Encendido", "Vehículos > Repuestos > Encendido"],
-  ["Líquidos", "Vehículos > Lubricantes y aceites > Líquidos"],
-  ["Frenos", "Vehículos > Repuestos > Frenos"],
+  ["Herramientas", "Hogar y construcción > Herramientas"],
+  ["Tornillería", "Hogar y construcción > Ferretería > Tornillería"],
+  ["Pintura", "Hogar y construcción > Pinturas"],
+  ["Plomería", "Hogar y construcción > Plomería"],
+  ["Electricidad", "Hogar y construcción > Electricidad"],
 ].map(([nombre, vexbiz], i) => ({ id: id("cat", i + 1), nombre, vexbiz }));
 const atrDef = [
-  ["Viscosidad", "lista", ["0W-20", "5W-30", "10W-30", "15W-40", "20W-50"], true],
-  ["Tipo", "lista", ["Mineral", "Semisintético", "Sintético"], false],
+  ["Medida", "texto", [], true],
+  ["Material", "lista", ["Acero", "Acero galvanizado", "Bronce", "PVC", "Cobre", "Madera"], false],
   ["Presentación", "texto", [], true],
-  ["Referencia", "texto", [], true],
-  ["Compatibilidad", "texto", [], false],
-  ["Norma", "texto", [], false],
+  ["Color", "texto", [], true],
+  ["Acabado", "lista", ["Mate", "Satinado", "Brillante"], false],
+  ["Voltaje", "lista", ["110 V", "220 V", "110/220 V"], false],
+  ["Calibre", "texto", [], false],
+  ["Garantía", "texto", [], false],
   ["Ubicación", "texto", [], true],
-  ["Importado", "si_no", [], false],
 ];
 const atr = atrDef.map(([nombre, tipo, opciones, clave], i) => ({ id: id("atr", i + 1), nombre, tipo, opciones, clave, orden: i + 1 }));
 const A = Object.fromEntries(atr.map((a) => [a.nombre, a.id]));
 const C = Object.fromEntries(cats.map((c) => [c.nombre, c.id]));
 const P = [
- ['7591001','Aceite 15W-40 mineral 1 L','Venoco','Aceites',6.5,4.1,48,12,'und',{Viscosidad:'15W-40',Tipo:'Mineral',Presentación:'1 litro',Ubicación:'Estante A2'}],
- ['7591002','Aceite 20W-50 semisintético 4 L','Inca','Aceites',24,16.5,9,10,'und',{Viscosidad:'20W-50',Tipo:'Semisintético',Presentación:'Galón 4 L',Ubicación:'Estante A3'}],
- ['7591003','Aceite 5W-30 sintético 1 L','Castrol','Aceites',11.8,7.9,22,8,'und',{Viscosidad:'5W-30',Tipo:'Sintético',Presentación:'1 litro',Norma:'API SP',Ubicación:'Estante A1',Importado:'Sí'}],
- ['7591004','Filtro de aceite PH3614','Fram','Filtros',5.2,3.0,31,10,'und',{Referencia:'PH3614',Compatibilidad:'Corolla, Yaris, Terios',Ubicación:'Gaveta F1',Importado:'Sí'}],
- ['7591005','Filtro de aire CA9482','Wix','Filtros',9.9,6.2,4,6,'und',{Referencia:'CA9482',Compatibilidad:'Aveo 1.6',Ubicación:'Gaveta F3'}],
- ['7591006','Bujía de iridio ILZKR7B11','NGK','Encendido',8.4,5.1,60,16,'und',{Referencia:'ILZKR7B11',Ubicación:'Vitrina 1',Importado:'Sí'}],
- ['7591007','Refrigerante verde 1 gal','Prestone','Líquidos',12.5,8.0,15,6,'und',{Presentación:'Galón',Ubicación:'Piso B'}],
- ['7591008','Líquido de frenos DOT 4 500 ml','Bosch','Líquidos',7.3,4.4,3,8,'und',{Norma:'DOT 4',Presentación:'500 ml',Ubicación:'Estante C1'}],
- ['7591009','Grasa multipropósito 500 g','Venoco','Líquidos',4.8,2.9,27,6,'und',{Norma:'NLGI 2',Presentación:'Pote 500 g',Ubicación:'Estante C2'}],
- ['7591010','Pastillas de freno delanteras','Bendix','Frenos',28,18,7,4,'juego',{Compatibilidad:'Hilux 2006 a 2015',Ubicación:'Gaveta D2'}],
- ['7591011','Aceite 10W-30 semisintético 1 L','PDV','Aceites',7.9,5.0,36,10,'und',{Viscosidad:'10W-30',Tipo:'Semisintético',Presentación:'1 litro',Ubicación:'Estante A2'}],
- ['7591012','Filtro de gasolina G3727','Fram','Filtros',6.7,3.8,12,5,'und',{Referencia:'G3727',Compatibilidad:'Corsa, Aveo, Spark',Ubicación:'Gaveta F2'}],
+ ['7592001','Martillo de uña 16 oz','Truper','Herramientas',9.5,5.8,18,5,'und',{Material:'Acero',Garantía:'1 año',Ubicación:'Pasillo 1'}],
+ ['7592002','Juego de destornilladores 6 piezas','Stanley','Herramientas',14.9,9.2,7,4,'juego',{Material:'Acero',Garantía:'De por vida',Ubicación:'Vitrina 2'}],
+ ['7592003','Cinta métrica 5 m','Truper','Herramientas',6.2,3.6,25,8,'und',{Medida:'5 m',Ubicación:'Mostrador'}],
+ ['7592004','Taladro percutor 1/2" 650 W','Black+Decker','Herramientas',58,41,3,2,'und',{Voltaje:'110 V',Garantía:'1 año',Ubicación:'Vitrina 1'}],
+ ['7592005','Tornillo autorroscante 1" caja x100','Fix','Tornillería',4.3,2.4,40,10,'caja',{Medida:'1"',Material:'Acero galvanizado',Presentación:'Caja x100',Ubicación:'Gaveta T3'}],
+ ['7592006','Clavo de acero 2" kg','Fix','Tornillería',3.8,2.1,9,10,'kg',{Medida:'2"',Material:'Acero',Presentación:'Por kilo',Ubicación:'Gaveta T1'}],
+ ['7592007','Taco plástico 1/4" bolsa x50','Fix','Tornillería',1.9,0.9,60,15,'bolsa',{Medida:'1/4"',Presentación:'Bolsa x50',Ubicación:'Gaveta T5'}],
+ ['7592008','Pintura de caucho blanco galón','Montana','Pintura',22,15,14,6,'galón',{Color:'Blanco',Acabado:'Mate',Presentación:'Galón',Ubicación:'Depósito A'}],
+ ['7592009','Esmalte sintético negro 1/4 galón','Sherwin Williams','Pintura',9.8,6.3,4,5,'und',{Color:'Negro',Acabado:'Brillante',Presentación:'1/4 galón',Ubicación:'Estante P2'}],
+ ['7592010','Brocha 3"','Truper','Pintura',2.7,1.4,30,10,'und',{Medida:'3"',Ubicación:'Estante P1'}],
+ ['7592011','Tubo PVC 1/2" x 3 m','Pavco','Plomería',3.4,2.0,55,20,'und',{Medida:'1/2" x 3 m',Material:'PVC',Ubicación:'Patio'}],
+ ['7592012','Llave de paso 1/2" bronce','Grival','Plomería',8.9,5.5,6,4,'und',{Medida:'1/2"',Material:'Bronce',Ubicación:'Gaveta P4'}],
+ ['7592013','Pega PVC 1/32 galón','Tangit','Plomería',4.6,2.8,2,6,'und',{Presentación:'1/32 galón',Ubicación:'Estante P3'}],
+ ['7592014','Cable THW 12 AWG por metro','Cabel','Electricidad',0.9,0.55,300,100,'m',{Calibre:'12 AWG',Material:'Cobre',Color:'Negro',Ubicación:'Carrete 2'}],
+ ['7592015','Bombillo LED 12 W luz blanca','Sylvania','Electricidad',2.4,1.3,80,25,'und',{Voltaje:'110/220 V',Color:'Luz blanca',Ubicación:'Vitrina 3'}],
+ ['7592016','Interruptor sencillo','Bticino','Electricidad',3.1,1.7,22,8,'und',{Voltaje:'110 V',Color:'Blanco',Ubicación:'Gaveta E1'}],
 ].map(([codigo,nombre,marca,cat,precio_usd,costo_usd,stock,stock_min,unidad,a],i)=>({
   id: id("prod", i + 1), codigo, nombre, marca, categoria: C[cat], precio_usd, costo_usd, aplica_iva: true,
   stock, stock_min, unidad, foto: "", atributos: Object.fromEntries(Object.entries(a).map(([k,v])=>[A[k],v])),
   vexbiz_categoria: cats.find(c=>c.nombre===cat).vexbiz, activo: true,
   // días desde que se agregó y desde el último restock (se convierten a fechas al cargar)
-  creado_hace: [120, 95, 88, 75, 60, 52, 40, 33, 21, 14, 6, 2][i],
-  restock_hace: [9, null, 15, 4, null, 22, 11, null, 30, 7, null, null][i] }));
+  creado_hace: 150 - i * 9,
+  restock_hace: [12, null, 5, 20, 3, null, 8, 15, null, 30, 2, 18, null, 6, 10, null][i] }));
 const plantillas = [
-  ["Aceites", ["Viscosidad", "Tipo", "Presentación", "Norma", "Ubicación"]],
-  ["Filtros", ["Referencia", "Compatibilidad", "Ubicación", "Importado"]],
-  ["Líquidos y grasas", ["Presentación", "Norma", "Ubicación"]],
-  ["Repuestos", ["Referencia", "Compatibilidad", "Ubicación", "Importado"]],
+  ["Herramientas", ["Material", "Medida", "Voltaje", "Garantía", "Ubicación"]],
+  ["Tornillería", ["Medida", "Material", "Presentación", "Ubicación"]],
+  ["Pintura", ["Color", "Acabado", "Presentación", "Ubicación"]],
+  ["Plomería", ["Medida", "Material", "Presentación", "Ubicación"]],
+  ["Electricidad", ["Voltaje", "Calibre", "Color", "Ubicación"]],
 ].map(([nombre, as], i) => ({ id: id("plt", i + 1), nombre, atributos: as.map((n) => A[n]) }));
-const tienda = { id: "tienda000000001", nombre: "Morrocoy", lema: "Lubricantes y Repuestos", rif: "J-50123456-7", telefono: "0414-555-0123", direccion: "Av. Principal, Tucacas", logo: "", color_primario: "#1d2127", color_acento: "#1f9e8f", color_alerta: "#d6405f", iva_pct: 16 };
+const tienda = { id: "tienda000000001", nombre: "Ferretería Infinito", lema: "Todo para construir", rif: "J-40123456-1", telefono: "0414-555-0188", direccion: "Calle Comercio, local 3", logo: "", color_primario: "#1c1f26", color_acento: "#f07c1e", color_alerta: "#d63c3c", iva_pct: 16 };
 const tasas = { bcv: 312.45, binance: 468.9 };
 const out = { tienda, tasas, categorias: cats, atributos: atr, plantillas, productos: P };
 process.stdout.write(JSON.stringify(out, null, 1));
