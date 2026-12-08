@@ -62,3 +62,8 @@ npm run build        # compila a pocketbase/pb_public
 npm run build:demo   # un solo HTML con datos de ejemplo en web/dist-demo
 cd ../pocketbase && ./pocketbase serve
 ```
+
+## Prototipo: Autoservicios JIC
+
+Esta rama tiene los datos de ejemplo, el logo y los colores de Autoservicios JIC (lubricantes y repuestos).
+Se publica sola en https://eduardovexbiz.github.io/Sistema-inventario/jic/ cada vez que se sube un cambio a la rama.

@@ -1,4 +1,4 @@
-// Datos de ejemplo de la tienda ficticia Morrocoy. Uso: node scripts/crear-semilla.mjs > src/data/semilla.json
+// Datos de ejemplo del prototipo de Autoservicios JIC. Uso: node scripts/crear-semilla.mjs > src/data/semilla.json
 const id = (p, n) => p + String(n).padStart(15 - p.length, "0");
 const cats = [
   ["Aceites", "Vehículos > Lubricantes y aceites"],
@@ -6,6 +6,7 @@ const cats = [
   ["Encendido", "Vehículos > Repuestos > Encendido"],
   ["Líquidos", "Vehículos > Lubricantes y aceites > Líquidos"],
   ["Frenos", "Vehículos > Repuestos > Frenos"],
+  ["Repuestos", "Vehículos > Repuestos"],
 ].map(([nombre, vexbiz], i) => ({ id: id("cat", i + 1), nombre, vexbiz }));
 const atrDef = [
   ["Viscosidad", "lista", ["0W-20", "5W-30", "10W-30", "15W-40", "20W-50"], true],
@@ -33,20 +34,24 @@ const P = [
  ['7591010','Pastillas de freno delanteras','Bendix','Frenos',28,18,7,4,'juego',{Compatibilidad:'Hilux 2006 a 2015',Ubicación:'Gaveta D2'}],
  ['7591011','Aceite 10W-30 semisintético 1 L','PDV','Aceites',7.9,5.0,36,10,'und',{Viscosidad:'10W-30',Tipo:'Semisintético',Presentación:'1 litro',Ubicación:'Estante A2'}],
  ['7591012','Filtro de gasolina G3727','Fram','Filtros',6.7,3.8,12,5,'und',{Referencia:'G3727',Compatibilidad:'Corsa, Aveo, Spark',Ubicación:'Gaveta F2'}],
+ ['7591013','Aditivo limpia inyectores 300 ml','STP','Líquidos',6.9,4.2,14,5,'und',{Presentación:'300 ml',Ubicación:'Estante C3',Importado:'Sí'}],
+ ['7591014','Aceite 20W-50 mineral 1 L','Venoco','Aceites',5.9,3.7,52,15,'und',{Viscosidad:'20W-50',Tipo:'Mineral',Presentación:'1 litro',Ubicación:'Estante A3'}],
+ ['7591015','Correa del alternador 6PK1070','Gates','Repuestos',13.5,8.4,5,3,'und',{Referencia:'6PK1070',Compatibilidad:'Corolla 2009 a 2014',Ubicación:'Gancho R2'}],
+ ['7591016','Limpiaparabrisas 20"','Bosch','Repuestos',7.8,4.6,11,4,'und',{Presentación:'Unidad',Compatibilidad:'Universal',Ubicación:'Gancho R1'}],
 ].map(([codigo,nombre,marca,cat,precio_usd,costo_usd,stock,stock_min,unidad,a],i)=>({
   id: id("prod", i + 1), codigo, nombre, marca, categoria: C[cat], precio_usd, costo_usd, aplica_iva: true,
   stock, stock_min, unidad, foto: "", atributos: Object.fromEntries(Object.entries(a).map(([k,v])=>[A[k],v])),
   vexbiz_categoria: cats.find(c=>c.nombre===cat).vexbiz, activo: true,
   // días desde que se agregó y desde el último restock (se convierten a fechas al cargar)
-  creado_hace: [120, 95, 88, 75, 60, 52, 40, 33, 21, 14, 6, 2][i],
-  restock_hace: [9, null, 15, 4, null, 22, 11, null, 30, 7, null, null][i] }));
+  creado_hace: 150 - i * 9,
+  restock_hace: [9, null, 15, 4, null, 22, 11, null, 30, 7, null, null, 3, 12, null, 25][i] }));
 const plantillas = [
   ["Aceites", ["Viscosidad", "Tipo", "Presentación", "Norma", "Ubicación"]],
   ["Filtros", ["Referencia", "Compatibilidad", "Ubicación", "Importado"]],
   ["Líquidos y grasas", ["Presentación", "Norma", "Ubicación"]],
   ["Repuestos", ["Referencia", "Compatibilidad", "Ubicación", "Importado"]],
 ].map(([nombre, as], i) => ({ id: id("plt", i + 1), nombre, atributos: as.map((n) => A[n]) }));
-const tienda = { id: "tienda000000001", nombre: "Morrocoy", lema: "Lubricantes y Repuestos", rif: "J-50123456-7", telefono: "0414-555-0123", direccion: "Av. Principal, Tucacas", logo: "", color_primario: "#1d2127", color_acento: "#1f9e8f", color_alerta: "#d6405f", iva_pct: 16 };
+const tienda = { id: "tienda000000001", nombre: "Autoservicios JIC", lema: "Lubricantes y repuestos", rif: "J-41234567-8", telefono: "0414-555-0144", direccion: "Av. Bolívar, local 12", logo: "", color_primario: "#1a1c22", color_acento: "#f2b705", color_alerta: "#d6405f", iva_pct: 16 };
 const tasas = { bcv: 312.45, binance: 468.9 };
 const out = { tienda, tasas, categorias: cats, atributos: atr, plantillas, productos: P };
 process.stdout.write(JSON.stringify(out, null, 1));

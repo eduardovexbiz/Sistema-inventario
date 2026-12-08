@@ -1,11 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="31" fill="#f2a019"/>
-  <ellipse cx="30" cy="38" rx="20" ry="13" fill="#0e3a4f"/>
-  <path d="M14 38a16 13 0 0 1 32 0z" fill="#164a62"/>
-  <path d="M22 30l8-5 8 5-3 8h-10z" fill="none" stroke="#f2a019" stroke-width="2"/>
-  <path d="M30 25v-3M22 30l-5-2M38 30l5-2" stroke="#f2a019" stroke-width="2"/>
-  <circle cx="51" cy="36" r="5" fill="#0e3a4f"/><circle cx="52.5" cy="35" r="1.2" fill="#fff"/>
-  <path d="M30 6c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z" fill="#e5533d"/>
-  <path d="M28 16a3 3 0 0 0 2 4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-  <path d="M16 49l-2 5M42 49l2 5" stroke="#0e3a4f" stroke-width="4" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#1a1c22"/>
+  <rect x="6" y="44" width="52" height="4" rx="2" fill="#f2b705"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Archivo, Arial Black, Arial, sans-serif" font-weight="900" font-size="23" letter-spacing="-0.5" fill="#f2b705">JYC</text>
 </svg>

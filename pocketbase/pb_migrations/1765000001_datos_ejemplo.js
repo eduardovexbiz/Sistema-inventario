@@ -1,18 +1,18 @@
 /// <reference path="../pb_data/types.d.ts" />
-// Datos de ejemplo (tienda ficticia Morrocoy). Generado por web/scripts/generar-semilla.mjs.
+// Datos de ejemplo (prototipo Autoservicios JIC). Generado por web/scripts/generar-semilla.mjs.
 // Para una tienda real: borra este archivo antes del primer arranque y carga sus datos.
 
 const SEMILLA = {
  "tienda": {
   "id": "tienda000000001",
-  "nombre": "Morrocoy",
-  "lema": "Lubricantes y Repuestos",
-  "rif": "J-50123456-7",
-  "telefono": "0414-555-0123",
-  "direccion": "Av. Principal, Tucacas",
+  "nombre": "Autoservicios JIC",
+  "lema": "Lubricantes y repuestos",
+  "rif": "J-41234567-8",
+  "telefono": "0414-555-0144",
+  "direccion": "Av. Bolívar, local 12",
   "logo": "",
-  "color_primario": "#1d2127",
-  "color_acento": "#1f9e8f",
+  "color_primario": "#1a1c22",
+  "color_acento": "#f2b705",
   "color_alerta": "#d6405f",
   "iva_pct": 16
  },
@@ -45,6 +45,11 @@ const SEMILLA = {
    "id": "cat000000000005",
    "nombre": "Frenos",
    "vexbiz": "Vehículos > Repuestos > Frenos"
+  },
+  {
+   "id": "cat000000000006",
+   "nombre": "Repuestos",
+   "vexbiz": "Vehículos > Repuestos"
   }
  ],
  "atributos": [
@@ -187,7 +192,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites",
    "activo": true,
-   "creado_hace": 120,
+   "creado_hace": 150,
    "restock_hace": 9
   },
   {
@@ -211,7 +216,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites",
    "activo": true,
-   "creado_hace": 95,
+   "creado_hace": 141,
    "restock_hace": null
   },
   {
@@ -237,7 +242,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites",
    "activo": true,
-   "creado_hace": 88,
+   "creado_hace": 132,
    "restock_hace": 15
   },
   {
@@ -261,7 +266,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Filtros",
    "activo": true,
-   "creado_hace": 75,
+   "creado_hace": 123,
    "restock_hace": 4
   },
   {
@@ -284,7 +289,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Filtros",
    "activo": true,
-   "creado_hace": 60,
+   "creado_hace": 114,
    "restock_hace": null
   },
   {
@@ -307,7 +312,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Encendido",
    "activo": true,
-   "creado_hace": 52,
+   "creado_hace": 105,
    "restock_hace": 22
   },
   {
@@ -329,7 +334,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites > Líquidos",
    "activo": true,
-   "creado_hace": 40,
+   "creado_hace": 96,
    "restock_hace": 11
   },
   {
@@ -352,7 +357,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites > Líquidos",
    "activo": true,
-   "creado_hace": 33,
+   "creado_hace": 87,
    "restock_hace": null
   },
   {
@@ -375,7 +380,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites > Líquidos",
    "activo": true,
-   "creado_hace": 21,
+   "creado_hace": 78,
    "restock_hace": 30
   },
   {
@@ -397,7 +402,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Frenos",
    "activo": true,
-   "creado_hace": 14,
+   "creado_hace": 69,
    "restock_hace": 7
   },
   {
@@ -421,7 +426,7 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites",
    "activo": true,
-   "creado_hace": 6,
+   "creado_hace": 60,
    "restock_hace": null
   },
   {
@@ -444,8 +449,101 @@ const SEMILLA = {
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Filtros",
    "activo": true,
-   "creado_hace": 2,
+   "creado_hace": 51,
    "restock_hace": null
+  },
+  {
+   "id": "prod00000000013",
+   "codigo": "7591013",
+   "nombre": "Aditivo limpia inyectores 300 ml",
+   "marca": "STP",
+   "categoria": "cat000000000004",
+   "precio_usd": 6.9,
+   "costo_usd": 4.2,
+   "aplica_iva": true,
+   "stock": 14,
+   "stock_min": 5,
+   "unidad": "und",
+   "foto": "",
+   "atributos": {
+    "atr000000000003": "300 ml",
+    "atr000000000007": "Estante C3",
+    "atr000000000008": "Sí"
+   },
+   "vexbiz_categoria": "Vehículos > Lubricantes y aceites > Líquidos",
+   "activo": true,
+   "creado_hace": 42,
+   "restock_hace": 3
+  },
+  {
+   "id": "prod00000000014",
+   "codigo": "7591014",
+   "nombre": "Aceite 20W-50 mineral 1 L",
+   "marca": "Venoco",
+   "categoria": "cat000000000001",
+   "precio_usd": 5.9,
+   "costo_usd": 3.7,
+   "aplica_iva": true,
+   "stock": 52,
+   "stock_min": 15,
+   "unidad": "und",
+   "foto": "",
+   "atributos": {
+    "atr000000000001": "20W-50",
+    "atr000000000002": "Mineral",
+    "atr000000000003": "1 litro",
+    "atr000000000007": "Estante A3"
+   },
+   "vexbiz_categoria": "Vehículos > Lubricantes y aceites",
+   "activo": true,
+   "creado_hace": 33,
+   "restock_hace": 12
+  },
+  {
+   "id": "prod00000000015",
+   "codigo": "7591015",
+   "nombre": "Correa del alternador 6PK1070",
+   "marca": "Gates",
+   "categoria": "cat000000000006",
+   "precio_usd": 13.5,
+   "costo_usd": 8.4,
+   "aplica_iva": true,
+   "stock": 5,
+   "stock_min": 3,
+   "unidad": "und",
+   "foto": "",
+   "atributos": {
+    "atr000000000004": "6PK1070",
+    "atr000000000005": "Corolla 2009 a 2014",
+    "atr000000000007": "Gancho R2"
+   },
+   "vexbiz_categoria": "Vehículos > Repuestos",
+   "activo": true,
+   "creado_hace": 24,
+   "restock_hace": null
+  },
+  {
+   "id": "prod00000000016",
+   "codigo": "7591016",
+   "nombre": "Limpiaparabrisas 20\"",
+   "marca": "Bosch",
+   "categoria": "cat000000000006",
+   "precio_usd": 7.8,
+   "costo_usd": 4.6,
+   "aplica_iva": true,
+   "stock": 11,
+   "stock_min": 4,
+   "unidad": "und",
+   "foto": "",
+   "atributos": {
+    "atr000000000003": "Unidad",
+    "atr000000000005": "Universal",
+    "atr000000000007": "Gancho R1"
+   },
+   "vexbiz_categoria": "Vehículos > Repuestos",
+   "activo": true,
+   "creado_hace": 15,
+   "restock_hace": 25
   }
  ]
 };

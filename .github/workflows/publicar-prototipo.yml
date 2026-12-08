@@ -1,0 +1,49 @@
+name: Publicar prototipo
+
+# Compila la demo de esta rama (un solo HTML, sin servidor) y la sube a la rama gh-pages,
+# en su propia carpeta. GitHub Pages la sirve en:
+#   https://eduardovexbiz.github.io/Sistema-inventario/<CARPETA>/
+on:
+  push:
+    branches: [prototipo-autoservicios-jic]
+  workflow_dispatch:
+
+env:
+  CARPETA: jic
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Compilar demo
+        working-directory: web
+        run: |
+          npm ci
+          npm run build:demo
+      - name: Subir a gh-pages
+        run: |
+          git fetch origin gh-pages --depth=1
+          git worktree add ../pages origin/gh-pages
+          mkdir -p "../pages/$CARPETA"
+          cp web/dist-demo/index.html "../pages/$CARPETA/index.html"
+          cp web/public/icono.svg "../pages/$CARPETA/icono.svg"
+          cd ../pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Publicar $CARPETA (${GITHUB_SHA::7})"
+          git push origin HEAD:gh-pages
