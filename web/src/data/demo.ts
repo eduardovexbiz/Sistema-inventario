@@ -6,8 +6,9 @@ import semilla from "./semilla.json";
 // Backend de demostración: guarda todo en el navegador (localStorage).
 // Sirve para mostrar la app sin instalar nada.
 
-const CLAVE = "inventario-demo-v2";
-const SESION = "inventario-demo-sesion";
+// Cada tienda de ejemplo guarda aparte, aunque varias demos compartan el mismo sitio web.
+const CLAVE = "inventario-demo-v2-" + semilla.tienda.nombre;
+const SESION = "inventario-demo-sesion-" + semilla.tienda.nombre;
 
 interface UsuarioDemo extends Usuario {
   clave: string;
