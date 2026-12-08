@@ -21,7 +21,7 @@ export function Inicio() {
     const d = new Date();
     d.setDate(d.getDate() - 6);
     d.setHours(0, 0, 0, 0);
-    backend.ventasDesde(d).then(setVentas);
+    backend.ventasEntre(d, new Date(Date.now() + 60000)).then(setVentas);
   }, []);
 
   const r = useMemo(() => {
@@ -31,7 +31,8 @@ export function Inicio() {
       const d = new Date();
       d.setDate(d.getDate() - (6 - i));
       const total = ventas.filter((v) => new Date(v.fecha).toDateString() === d.toDateString()).reduce((a, v) => a + v.total_usd, 0);
-      return { dia: d.toLocaleDateString("es-VE", { weekday: "short" }).replace(".", ""), total };
+      const clave = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      return { dia: d.toLocaleDateString("es-VE", { weekday: "short" }).replace(".", ""), total, clave };
     });
     const unidades = new Map<string, { nombre: string; n: number }>();
     for (const v of ventas) for (const l of v.items) {
@@ -73,16 +74,16 @@ export function Inicio() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="tarjeta col-span-2 bg-pri text-sobre-pri border-0">
+        <a href="#/ventas" className="tarjeta col-span-2 bg-pri text-sobre-pri border-0 hover:brightness-110">
           <div className="text-sm opacity-85">Ventas de hoy</div>
           <div className="cifra mt-1">{usd(r.totalHoy)}</div>
-          <div className="text-sm opacity-85 num">{bs(r.totalHoy * tasas.bcv)} a tasa BCV</div>
-        </div>
-        <div className="tarjeta bg-acc text-sobre-acc border-0">
+          <div className="text-sm opacity-85 num">{bs(r.totalHoy * tasas.bcv)} a tasa BCV · <span className="underline">Ver detalle</span></div>
+        </a>
+        <a href="#/ventas" className="tarjeta bg-acc text-sobre-acc border-0 hover:brightness-110">
           <div className="text-sm opacity-85">Tickets hoy</div>
           <div className="cifra mt-1">{r.tickets}</div>
-          <div className="text-sm opacity-85">{usd(r.semana)} en 7 días</div>
-        </div>
+          <div className="text-sm opacity-85"><span className="underline">Ver tickets</span> · {usd(r.semana)} en 7 días</div>
+        </a>
         <button onClick={() => ir("productos/bajo")} className="tarjeta bg-ale text-sobre-ale border-0 text-left">
           <div className="text-sm opacity-85">Stock bajo</div>
           <div className="cifra mt-1">{bajos.length}</div>
@@ -90,7 +91,7 @@ export function Inicio() {
         </button>
 
         <a href="#/caja" className="tarjeta col-span-2 md:col-span-4 bg-suave border-0 flex items-center gap-4">
-          <span className="size-12 rounded-2xl bg-pri text-sobre-pri grid place-items-center"><IcCaja /></span>
+          <span className="size-12 rounded-xl bg-pri text-sobre-pri grid place-items-center"><IcCaja /></span>
           <span>
             <span className="block font-titulo font-bold text-xl">Abrir caja</span>
             <span className="text-mute text-sm">Escanea y cobra. Atajos <span className="kbd">F2</span> cobrar, <span className="kbd">Ctrl K</span> buscar</span>
@@ -101,11 +102,11 @@ export function Inicio() {
           <h3 className="text-lg font-bold">Ventas de la semana</h3>
           <div className="mt-4 flex items-end gap-2 h-36">
             {r.porDia.map((d, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end" title={usd(d.total)}>
+              <a key={i} href={`#/ventas/${d.clave}`} className="flex-1 flex flex-col items-center gap-1 h-full justify-end hover:opacity-80" title={`${usd(d.total)}. Ver ventas de ese día`}>
                 <span className="text-[11px] text-mute num">{d.total ? Math.round(d.total) : ""}</span>
                 <div className={`w-full rounded-t-lg ${i === 6 ? "bg-acc" : "bg-pri"}`} style={{ height: `${(d.total / maxDia) * 100}%`, minHeight: 3 }} />
                 <span className="text-xs text-mute">{d.dia}</span>
-              </div>
+              </a>
             ))}
           </div>
         </div>
@@ -147,7 +148,7 @@ export function Inicio() {
         </div>
 
         <div className="tarjeta col-span-2">
-          <h3 className="text-lg font-bold">Últimas ventas</h3>
+          <div className="flex items-center justify-between"><h3 className="text-lg font-bold">Últimas ventas</h3><a href="#/ventas" className="text-sm underline">Ver todas</a></div>
           <div className="mt-2 divide-y divide-linea">
             {r.ultimas.map((v) => (
               <div key={v.id} className="flex items-center justify-between gap-3 py-2 text-sm">

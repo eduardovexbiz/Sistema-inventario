@@ -1,6 +1,6 @@
 import PocketBase, { type RecordModel } from "pocketbase";
 import type { Backend } from "./backend";
-import type { Atributo, Categoria, Producto, Rol, Tasas, Tienda, Usuario, Venta } from "./tipos";
+import type { Atributo, Categoria, Plantilla, Producto, Rol, Tasas, Tienda, Usuario, Venta } from "./tipos";
 
 // Backend real: PocketBase corriendo en la PC de la tienda.
 // La app se sirve desde el mismo PocketBase, así que la dirección es la misma de la página.
@@ -11,13 +11,19 @@ export function crearServidor(url = window.location.origin): Backend {
 
   const aUsuario = (r: RecordModel): Usuario => ({ id: r.id, nombre: r.name || r.email, email: r.email, rol: (r.rol || "cajero") as Rol });
   const aTienda = (r: RecordModel): Tienda => ({ ...(r as unknown as Tienda), logo: archivo(r, "logo") });
-  const aProducto = (r: RecordModel): Producto => ({ ...(r as unknown as Producto), foto: archivo(r, "foto"), atributos: r.atributos || {} });
+  const aProducto = (r: RecordModel): Producto => ({
+    ...(r as unknown as Producto),
+    foto: archivo(r, "foto"),
+    atributos: r.atributos || {},
+    creado: r.created,
+    ultimo_restock: (r.ultimo_restock || "").slice(0, 10),
+  });
   const aVenta = (r: RecordModel): Venta => ({ ...(r as unknown as Venta), fecha: r.created });
 
   const formulario = (datos: Record<string, unknown>, campoArchivo?: string, f?: File) => {
     const fd = new FormData();
     for (const [k, v] of Object.entries(datos)) {
-      if (k === "id" || k === campoArchivo) continue;
+      if (k === "id" || k === "creado" || k === campoArchivo) continue;
       fd.append(k, typeof v === "object" ? JSON.stringify(v) : String(v));
     }
     if (campoArchivo && f) fd.append(campoArchivo, f);
@@ -60,6 +66,23 @@ export function crearServidor(url = window.location.origin): Backend {
     categorias: async () => (await pb.collection("categorias").getFullList({ sort: "nombre" })) as unknown as Categoria[],
     atributos: async () => (await pb.collection("atributos").getFullList({ sort: "orden" })) as unknown as Atributo[],
     crearAtributo: async (a) => (await pb.collection("atributos").create(a)) as unknown as Atributo,
+    async borrarAtributo(id) {
+      await pb.collection("atributos").delete(id);
+    },
+    plantillas: async () => (await pb.collection("plantillas").getFullList({ sort: "nombre" })) as unknown as Plantilla[],
+    async guardarPlantilla(p) {
+      const datos = { nombre: p.nombre, atributos: p.atributos };
+      const r = p.id ? await pb.collection("plantillas").update(p.id, datos) : await pb.collection("plantillas").create(datos);
+      return r as unknown as Plantilla;
+    },
+    async borrarPlantilla(id) {
+      await pb.collection("plantillas").delete(id);
+    },
+    usuarios: async () => (await pb.collection("users").getFullList({ sort: "name" })).map(aUsuario),
+    async crearUsuario(n) {
+      const r = await pb.collection("users").create({ name: n.nombre, email: n.email, password: n.clave, passwordConfirm: n.clave, rol: n.rol, emailVisibility: true });
+      return aUsuario(r);
+    },
     productos: async () => (await pb.collection("productos").getFullList({ sort: "nombre", batch: 1000 })).map(aProducto),
     async guardarProducto(p, foto) {
       const fd = formulario(p as unknown as Record<string, unknown>, "foto", foto);
@@ -70,9 +93,13 @@ export function crearServidor(url = window.location.origin): Backend {
       const r = await pb.send("/api/caja/cobrar", { method: "POST", body: v });
       return aVenta(r as RecordModel);
     },
-    async ventasDesde(desde) {
-      const f = desde.toISOString().replace("T", " ");
-      return (await pb.collection("ventas").getFullList({ filter: `created >= "${f}"`, sort: "created" })).map(aVenta);
+    async ventasEntre(desde, hasta) {
+      return (
+        await pb.collection("ventas").getFullList({
+          filter: pb.filter("created >= {:d} && created < {:h}", { d: desde, h: hasta }),
+          sort: "created",
+        })
+      ).map(aVenta);
     },
   };
 }

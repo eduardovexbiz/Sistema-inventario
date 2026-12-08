@@ -72,6 +72,24 @@ export interface Producto {
   /** Categoría de la taxonomía Vexbiz para sincronizar más adelante (opcional). */
   vexbiz_categoria: string;
   activo: boolean;
+  /** Fecha en que se agregó (la pone el sistema). */
+  creado: string;
+  /** Fecha del último restock (opcional, AAAA-MM-DD). */
+  ultimo_restock: string;
+}
+
+/** Grupo de atributos para un tipo de producto, por ejemplo "Aceites". */
+export interface Plantilla {
+  id: string;
+  nombre: string;
+  atributos: string[];
+}
+
+export interface NuevoUsuario {
+  nombre: string;
+  email: string;
+  clave: string;
+  rol: Rol;
 }
 
 export interface LineaVenta {

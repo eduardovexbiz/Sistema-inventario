@@ -22,22 +22,31 @@ migrate(
     guardar("tasas", { fuente: "binance", valor: SEMILLA.tasas.binance });
     for (const c of SEMILLA.categorias) guardar("categorias", c);
     for (const a of SEMILLA.atributos) guardar("atributos", a);
-    for (const p of SEMILLA.productos) guardar("productos", p);
+    for (const p of SEMILLA.plantillas) guardar("plantillas", p);
+    const hace = (d) => new Date(Date.now() - d * 86400000).toISOString().slice(0, 10) + " 12:00:00.000Z";
+    for (const { creado_hace, restock_hace, ...p } of SEMILLA.productos) {
+      guardar("productos", { ...p, ultimo_restock: restock_hace === null ? "" : hace(restock_hace) });
+    }
 
-    // Cuenta del dueño para la demo. Cambia la clave al instalar en una tienda.
-    const u = new Record(app.findCollectionByNameOrId("users"));
-    u.setEmail("dueno@demo.local");
-    u.setPassword("demo12345");
-    u.setVerified(true);
-    u.set("name", "Carmen");
-    u.set("rol", "dueno");
-    app.save(u);
+    // Cuentas de la demo. Cambia las claves al instalar en una tienda.
+    for (const [email, clave, nombre, rol] of [["dueno@demo.local", "demo12345", "Carmen", "dueno"], ["caja@demo.local", "caja12345", "Luis", "cajero"]]) {
+      const u = new Record(app.findCollectionByNameOrId("users"));
+      u.setEmail(email);
+      u.setPassword(clave);
+      u.setVerified(true);
+      u.set("emailVisibility", true);
+      u.set("name", nombre);
+      u.set("rol", rol);
+      app.save(u);
+    }
   },
   (app) => {
-    for (const c of ["productos", "atributos", "categorias", "tasas", "tienda"]) {
+    for (const c of ["productos", "plantillas", "atributos", "categorias", "tasas", "tienda"]) {
       for (const r of app.findAllRecords(c)) app.delete(r);
     }
-    try { app.delete(app.findAuthRecordByEmail("users", "dueno@demo.local")); } catch (_) {}
+    for (const email of ["dueno@demo.local", "caja@demo.local"]) {
+      try { app.delete(app.findAuthRecordByEmail("users", email)); } catch (_) {}
+    }
   },
 );
 `;

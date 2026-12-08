@@ -6,12 +6,12 @@ const tonos = ["var(--pri)", "var(--acc)", "var(--ale)", "#2f8f5b", "#7a4b9a", "
 const tono = (s: string) => tonos[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % tonos.length];
 
 export function Foto({ p, tam = "size-14", grande = false, icono = "size-8" }: { p: Producto; tam?: string; grande?: boolean; icono?: string }) {
-  if (p.foto) return <img src={p.foto} alt="" className={`${tam} shrink-0 rounded-2xl object-cover bg-suave`} />;
+  if (p.foto) return <img src={p.foto} alt="" className={`${tam} shrink-0 rounded-xl object-cover bg-suave`} />;
   const c = tono(p.categoria + p.marca);
   const Icono = /aceite|líquido|refrigerante|grasa|lata|galón/i.test(p.nombre) ? IcLata : IcPieza;
   return (
     <span
-      className={`${tam} shrink-0 rounded-2xl grid place-items-center`}
+      className={`${tam} shrink-0 rounded-xl grid place-items-center`}
       style={grande ? { background: `linear-gradient(160deg, ${c}, var(--pri))`, color: "#fff" } : { background: `color-mix(in oklab, ${c} 16%, transparent)`, color: c }}
     >
       <Icono className={grande ? "size-28" : icono} />

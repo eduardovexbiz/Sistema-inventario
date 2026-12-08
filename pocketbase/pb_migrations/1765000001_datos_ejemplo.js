@@ -11,9 +11,9 @@ const SEMILLA = {
   "telefono": "0414-555-0123",
   "direccion": "Av. Principal, Tucacas",
   "logo": "",
-  "color_primario": "#0e3a4f",
-  "color_acento": "#f2a019",
-  "color_alerta": "#e5533d",
+  "color_primario": "#1d2127",
+  "color_acento": "#1f9e8f",
+  "color_alerta": "#d6405f",
   "iva_pct": 16
  },
  "tasas": {
@@ -123,6 +123,48 @@ const SEMILLA = {
    "orden": 8
   }
  ],
+ "plantillas": [
+  {
+   "id": "plt000000000001",
+   "nombre": "Aceites",
+   "atributos": [
+    "atr000000000001",
+    "atr000000000002",
+    "atr000000000003",
+    "atr000000000006",
+    "atr000000000007"
+   ]
+  },
+  {
+   "id": "plt000000000002",
+   "nombre": "Filtros",
+   "atributos": [
+    "atr000000000004",
+    "atr000000000005",
+    "atr000000000007",
+    "atr000000000008"
+   ]
+  },
+  {
+   "id": "plt000000000003",
+   "nombre": "Líquidos y grasas",
+   "atributos": [
+    "atr000000000003",
+    "atr000000000006",
+    "atr000000000007"
+   ]
+  },
+  {
+   "id": "plt000000000004",
+   "nombre": "Repuestos",
+   "atributos": [
+    "atr000000000004",
+    "atr000000000005",
+    "atr000000000007",
+    "atr000000000008"
+   ]
+  }
+ ],
  "productos": [
   {
    "id": "prod00000000001",
@@ -144,7 +186,9 @@ const SEMILLA = {
     "atr000000000007": "Estante A2"
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites",
-   "activo": true
+   "activo": true,
+   "creado_hace": 120,
+   "restock_hace": 9
   },
   {
    "id": "prod00000000002",
@@ -166,7 +210,9 @@ const SEMILLA = {
     "atr000000000007": "Estante A3"
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites",
-   "activo": true
+   "activo": true,
+   "creado_hace": 95,
+   "restock_hace": null
   },
   {
    "id": "prod00000000003",
@@ -190,7 +236,9 @@ const SEMILLA = {
     "atr000000000008": "Sí"
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites",
-   "activo": true
+   "activo": true,
+   "creado_hace": 88,
+   "restock_hace": 15
   },
   {
    "id": "prod00000000004",
@@ -212,7 +260,9 @@ const SEMILLA = {
     "atr000000000008": "Sí"
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Filtros",
-   "activo": true
+   "activo": true,
+   "creado_hace": 75,
+   "restock_hace": 4
   },
   {
    "id": "prod00000000005",
@@ -233,7 +283,9 @@ const SEMILLA = {
     "atr000000000007": "Gaveta F3"
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Filtros",
-   "activo": true
+   "activo": true,
+   "creado_hace": 60,
+   "restock_hace": null
   },
   {
    "id": "prod00000000006",
@@ -254,7 +306,9 @@ const SEMILLA = {
     "atr000000000008": "Sí"
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Encendido",
-   "activo": true
+   "activo": true,
+   "creado_hace": 52,
+   "restock_hace": 22
   },
   {
    "id": "prod00000000007",
@@ -274,7 +328,9 @@ const SEMILLA = {
     "atr000000000007": "Piso B"
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites > Líquidos",
-   "activo": true
+   "activo": true,
+   "creado_hace": 40,
+   "restock_hace": 11
   },
   {
    "id": "prod00000000008",
@@ -295,7 +351,9 @@ const SEMILLA = {
     "atr000000000007": "Estante C1"
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites > Líquidos",
-   "activo": true
+   "activo": true,
+   "creado_hace": 33,
+   "restock_hace": null
   },
   {
    "id": "prod00000000009",
@@ -316,7 +374,9 @@ const SEMILLA = {
     "atr000000000007": "Estante C2"
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites > Líquidos",
-   "activo": true
+   "activo": true,
+   "creado_hace": 21,
+   "restock_hace": 30
   },
   {
    "id": "prod00000000010",
@@ -336,7 +396,9 @@ const SEMILLA = {
     "atr000000000007": "Gaveta D2"
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Frenos",
-   "activo": true
+   "activo": true,
+   "creado_hace": 14,
+   "restock_hace": 7
   },
   {
    "id": "prod00000000011",
@@ -358,7 +420,9 @@ const SEMILLA = {
     "atr000000000007": "Estante A2"
    },
    "vexbiz_categoria": "Vehículos > Lubricantes y aceites",
-   "activo": true
+   "activo": true,
+   "creado_hace": 6,
+   "restock_hace": null
   },
   {
    "id": "prod00000000012",
@@ -379,7 +443,9 @@ const SEMILLA = {
     "atr000000000007": "Gaveta F2"
    },
    "vexbiz_categoria": "Vehículos > Repuestos > Filtros",
-   "activo": true
+   "activo": true,
+   "creado_hace": 2,
+   "restock_hace": null
   }
  ]
 };
@@ -397,21 +463,30 @@ migrate(
     guardar("tasas", { fuente: "binance", valor: SEMILLA.tasas.binance });
     for (const c of SEMILLA.categorias) guardar("categorias", c);
     for (const a of SEMILLA.atributos) guardar("atributos", a);
-    for (const p of SEMILLA.productos) guardar("productos", p);
+    for (const p of SEMILLA.plantillas) guardar("plantillas", p);
+    const hace = (d) => new Date(Date.now() - d * 86400000).toISOString().slice(0, 10) + " 12:00:00.000Z";
+    for (const { creado_hace, restock_hace, ...p } of SEMILLA.productos) {
+      guardar("productos", { ...p, ultimo_restock: restock_hace === null ? "" : hace(restock_hace) });
+    }
 
-    // Cuenta del dueño para la demo. Cambia la clave al instalar en una tienda.
-    const u = new Record(app.findCollectionByNameOrId("users"));
-    u.setEmail("dueno@demo.local");
-    u.setPassword("demo12345");
-    u.setVerified(true);
-    u.set("name", "Carmen");
-    u.set("rol", "dueno");
-    app.save(u);
+    // Cuentas de la demo. Cambia las claves al instalar en una tienda.
+    for (const [email, clave, nombre, rol] of [["dueno@demo.local", "demo12345", "Carmen", "dueno"], ["caja@demo.local", "caja12345", "Luis", "cajero"]]) {
+      const u = new Record(app.findCollectionByNameOrId("users"));
+      u.setEmail(email);
+      u.setPassword(clave);
+      u.setVerified(true);
+      u.set("emailVisibility", true);
+      u.set("name", nombre);
+      u.set("rol", rol);
+      app.save(u);
+    }
   },
   (app) => {
-    for (const c of ["productos", "atributos", "categorias", "tasas", "tienda"]) {
+    for (const c of ["productos", "plantillas", "atributos", "categorias", "tasas", "tienda"]) {
       for (const r of app.findAllRecords(c)) app.delete(r);
     }
-    try { app.delete(app.findAuthRecordByEmail("users", "dueno@demo.local")); } catch (_) {}
+    for (const email of ["dueno@demo.local", "caja@demo.local"]) {
+      try { app.delete(app.findAuthRecordByEmail("users", email)); } catch (_) {}
+    }
   },
 );

@@ -1,4 +1,4 @@
-import type { Atributo, Categoria, NuevaVenta, Producto, Tasas, Tienda, Usuario, Venta } from "./tipos";
+import type { Atributo, Categoria, NuevaVenta, NuevoUsuario, Plantilla, Producto, Tasas, Tienda, Usuario, Venta } from "./tipos";
 
 /**
  * Todo lo que la app necesita de los datos. Hay dos implementaciones:
@@ -17,9 +17,17 @@ export interface Backend {
   categorias(): Promise<Categoria[]>;
   atributos(): Promise<Atributo[]>;
   crearAtributo(a: Omit<Atributo, "id">): Promise<Atributo>;
+  /** Borra el atributo para todos los productos. */
+  borrarAtributo(id: string): Promise<void>;
+  plantillas(): Promise<Plantilla[]>;
+  guardarPlantilla(p: Plantilla): Promise<Plantilla>;
+  borrarPlantilla(id: string): Promise<void>;
+  usuarios(): Promise<Usuario[]>;
+  crearUsuario(u: NuevoUsuario): Promise<Usuario>;
   productos(): Promise<Producto[]>;
   guardarProducto(p: Producto, foto?: File): Promise<Producto>;
   /** Registra la venta y descuenta el stock en una sola operación. */
   cobrar(v: NuevaVenta): Promise<Venta>;
-  ventasDesde(desde: Date): Promise<Venta[]>;
+  /** Ventas con fecha en [desde, hasta). */
+  ventasEntre(desde: Date, hasta: Date): Promise<Venta[]>;
 }

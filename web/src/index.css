@@ -3,22 +3,30 @@
 /* Colores: --pri, --acc y --ale se calculan del logo de la tienda (ver ui/paleta.ts). */
 :root {
   color-scheme: light dark;
-  --pri: #0e3a4f;
-  --acc: #f2a019;
-  --ale: #e5533d;
+  /* Colores de la marca (se reemplazan con los de la tienda, ver ui/paleta.ts). */
+  --pri: #1d2127;
+  --acc: #1f9e8f;
+  --ale: #d6405f;
   --sobre-pri: #fff;
-  --sobre-acc: #1d1400;
+  --sobre-acc: #fff;
   --sobre-ale: #fff;
-  --fondo: light-dark(#f4f1ea, #0c1a22);
-  --tarjeta: light-dark(#ffffff, #13262f);
-  --tinta: light-dark(#14212a, #eef2f3);
-  --mute: light-dark(#5d6a72, #9fb0b8);
-  --linea: light-dark(#e4dfd4, #20363f);
-  --suave: light-dark(color-mix(in oklab, var(--acc) 14%, white), color-mix(in oklab, var(--acc) 18%, #0c1a22));
+  /* Modo claro y modo oscuro. */
+  --fondo: light-dark(#f3f4f2, #111316);
+  --tarjeta: light-dark(#ffffff, #1a1d22);
+  --tinta: light-dark(#15181c, #eceef1);
+  --mute: light-dark(#5b636c, #9aa3ad);
+  --linea: light-dark(#e2e4e1, #2a2f37);
+  --suave: light-dark(color-mix(in oklab, var(--acc) 12%, white), color-mix(in oklab, var(--acc) 16%, #1a1d22));
+  /* En oscuro, el color principal se aclara un poco para que se distinga del fondo. */
+  --pri-sup: light-dark(var(--pri), color-mix(in oklab, var(--pri), white 13%));
+  --marca: light-dark(var(--pri), var(--acc));
 }
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="oscuro"] { color-scheme: dark; }
 
 @theme inline {
-  --color-pri: var(--pri);
+  --color-pri: var(--pri-sup);
+  --color-marca: var(--marca);
   --color-acc: var(--acc);
   --color-ale: var(--ale);
   --color-ok: #2f8f5b;
@@ -42,14 +50,14 @@
   :focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
 }
 
-@utility tarjeta { @apply bg-tarjeta border border-linea rounded-3xl p-4; }
+@utility tarjeta { @apply bg-tarjeta border border-linea rounded-[18px] p-4; }
 @utility cifra { @apply font-titulo font-extrabold leading-none whitespace-nowrap; font-size: clamp(28px, 6vw, 40px); font-variant-numeric: tabular-nums; }
 @utility num { font-variant-numeric: tabular-nums; }
-@utility boton { @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2.5 font-semibold min-h-11 transition active:scale-[.98]; }
+@utility boton { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold min-h-11 transition active:scale-[.98]; }
 @utility boton-pri { @apply boton bg-pri text-sobre-pri; }
 @utility boton-acc { @apply boton bg-acc text-sobre-acc; }
 @utility boton-suave { @apply boton bg-suave text-tinta; }
-@utility campo { @apply w-full rounded-2xl border border-linea bg-tarjeta px-3.5 py-2.5 min-h-11 text-base outline-none focus:border-pri; }
+@utility campo { @apply w-full rounded-xl border border-linea bg-tarjeta px-3.5 py-2.5 min-h-11 text-base outline-none focus:border-acc; }
 @utility etiqueta { @apply text-sm text-mute; }
 @utility chip { @apply rounded-full border border-linea bg-tarjeta px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap; }
 @utility chip-on { @apply bg-pri text-sobre-pri border-pri; }

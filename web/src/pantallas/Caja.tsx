@@ -127,7 +127,7 @@ export function Caja() {
           {sugerencias.length > 0 && !productos.some((p) => p.codigo === q.trim()) && (
             <div className="absolute z-10 mt-2 w-full tarjeta !p-1 shadow-xl">
               {sugerencias.map((p, i) => (
-                <button key={p.id} onMouseDown={(e) => { e.preventDefault(); agregar(p); setQ(""); }} className={`w-full flex items-center gap-3 rounded-2xl p-2 text-left ${i === sel ? "bg-suave" : ""}`}>
+                <button key={p.id} onMouseDown={(e) => { e.preventDefault(); agregar(p); setQ(""); }} className={`w-full flex items-center gap-3 rounded-xl p-2 text-left ${i === sel ? "bg-suave" : ""}`}>
                   <Foto p={p} tam="size-10" />
                   <span className="min-w-0 flex-1"><b className="block truncate">{p.nombre}</b><span className="text-xs text-mute num">{p.codigo} · quedan {p.stock}</span></span>
                   <b className="num">{usd(p.precio_usd)}</b>
@@ -168,7 +168,7 @@ export function Caja() {
           <div className="flex justify-between"><span className="text-mute">Subtotal</span><span>{usd(t.subtotal)}</span></div>
           <div className="flex justify-between"><span className="text-mute">IVA {tienda.iva_pct}%</span><span>{usd(t.iva)}</span></div>
         </div>
-        <div className="rounded-2xl bg-pri text-sobre-pri p-4">
+        <div className="rounded-xl bg-pri text-sobre-pri p-4">
           <div className="text-sm opacity-85">Total</div>
           <div className="cifra">{usd(t.total)}</div>
           <div className="mt-2 text-sm opacity-90 num">{bs(t.total * tasas.bcv)} BCV</div>
@@ -209,7 +209,7 @@ function Cobro({ total, onCancelar, onConfirmar }: { total: number; onCancelar()
 
   return (
     <div className="fixed inset-0 z-40 bg-black/50 grid place-items-end sm:place-items-center" onClick={onCancelar}>
-      <form onSubmit={enviar} onClick={(e) => e.stopPropagation()} className="tarjeta w-full sm:max-w-lg !rounded-b-none sm:!rounded-3xl space-y-3 max-h-dvh overflow-y-auto">
+      <form onSubmit={enviar} onClick={(e) => e.stopPropagation()} className="tarjeta w-full sm:max-w-lg !rounded-b-none sm:!rounded-[18px] space-y-3 max-h-dvh overflow-y-auto">
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-extrabold">Cobrar {usd(total)}</h2>
           <button type="button" className="p-2" aria-label="Cerrar" onClick={onCancelar}><IcX /></button>
@@ -217,7 +217,7 @@ function Cobro({ total, onCancelar, onConfirmar }: { total: number; onCancelar()
         <p className="text-sm text-mute num">{bs(total * tasas.bcv)} BCV · {bs(total * tasas.binance)} Binance</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {metodos.map((m, i) => (
-            <button type="button" key={m.id} onClick={() => setMetodo(m.id)} className={`chip !rounded-2xl !py-2.5 text-left ${metodo === m.id ? "chip-on" : ""}`}>
+            <button type="button" key={m.id} onClick={() => setMetodo(m.id)} className={`chip !rounded-xl !py-2.5 text-left ${metodo === m.id ? "chip-on" : ""}`}>
               <span className="opacity-60 text-xs mr-1">Alt {i + 1}</span>{m.nombre}
             </button>
           ))}
@@ -253,10 +253,6 @@ function textoNota(v: Venta, tienda: { nombre: string; lema: string; rif: string
 }
 
 function Nota({ venta: v, onNueva }: { venta: Venta; onNueva(): void }) {
-  const { tienda, logo } = useApp();
-  const texto = textoNota(v, tienda);
-  const tel = v.telefono.replace(/\D/g, "").replace(/^0/, "58");
-
   useEffect(() => {
     const f = (e: KeyboardEvent) => { if (e.key === "Enter" || e.key === "Escape") onNueva(); };
     window.addEventListener("keydown", f);
@@ -265,35 +261,54 @@ function Nota({ venta: v, onNueva }: { venta: Venta; onNueva(): void }) {
 
   return (
     <div className="max-w-lg mx-auto space-y-3">
-      <div className="tarjeta space-y-3">
-        <div className="flex items-center gap-3">
-          <img src={logo} alt="" className="size-14 object-contain" />
-          <div>
-            <h2 className="text-xl font-extrabold">{tienda.nombre}</h2>
-            <p className="text-sm text-mute">{tienda.lema} · RIF {tienda.rif}</p>
-          </div>
-        </div>
-        <div className="flex justify-between text-sm"><b>Nota de entrega #{v.numero}</b><span className="text-mute">{new Date(v.fecha).toLocaleString("es-VE")}</span></div>
-        <p className="text-sm">Cliente: {v.cliente}</p>
-        <table className="w-full text-sm num">
-          <tbody>
-            {v.items.map((l) => (
-              <tr key={l.producto} className="border-t border-linea"><td className="py-1.5 pr-2">{l.cantidad} x {l.nombre}</td><td className="text-right whitespace-nowrap">{usd(l.precio_usd * l.cantidad)}</td></tr>
-            ))}
-            <tr className="border-t border-linea text-mute"><td className="py-1">Subtotal</td><td className="text-right">{usd(v.subtotal_usd)}</td></tr>
-            <tr className="text-mute"><td className="py-1">IVA {tienda.iva_pct}%</td><td className="text-right">{usd(v.iva_usd)}</td></tr>
-            <tr className="text-lg font-bold"><td className="py-1">Total</td><td className="text-right">{usd(v.total_usd)}</td></tr>
-            <tr className="text-mute"><td>Bs a tasa BCV {v.tasa_bcv.toFixed(2)}</td><td className="text-right">{bs(v.total_usd * v.tasa_bcv)}</td></tr>
-          </tbody>
-        </table>
-        <p className="text-xs text-mute">No es factura fiscal. Stock descontado de {v.items.length} producto{v.items.length > 1 ? "s" : ""}.</p>
-      </div>
-      <div className="no-imprimir grid grid-cols-3 gap-2">
-        <a className="boton bg-[#25d366] text-[#0b2e17]" target="_blank" rel="noreferrer" href={`https://wa.me/${tel}?text=${encodeURIComponent(texto)}`}><IcWhatsapp />WhatsApp</a>
-        <a className="boton-suave" href={`mailto:${v.correo}?subject=${encodeURIComponent(`Nota de entrega #${v.numero} · ${tienda.nombre}`)}&body=${encodeURIComponent(texto)}`}><IcCorreo />Correo</a>
-        <button className="boton-suave" onClick={() => print()}><IcImprimir />Imprimir</button>
-      </div>
+      <Ticket venta={v} />
+      <AccionesTicket venta={v} />
       <button className="no-imprimir boton-pri w-full !min-h-14 text-lg" onClick={onNueva}>Nueva venta · Enter</button>
+    </div>
+  );
+}
+
+export const nombreMetodo = (m: MetodoPago) => metodos.find((x) => x.id === m)?.nombre ?? m;
+
+/** La nota de entrega de una venta, tal como se imprime o se envía. */
+export function Ticket({ venta: v, plano = false }: { venta: Venta; plano?: boolean }) {
+  const { tienda, logo } = useApp();
+  return (
+    <div className={`${plano ? "" : "tarjeta"} space-y-3`}>
+      <div className="flex items-center gap-3">
+        <img src={logo} alt="" className="size-14 object-contain" />
+        <div>
+          <h2 className="text-xl font-extrabold">{tienda.nombre}</h2>
+          <p className="text-sm text-mute">{tienda.lema}{tienda.rif && ` · RIF ${tienda.rif}`}</p>
+        </div>
+      </div>
+      <div className="flex justify-between gap-3 text-sm"><b>Nota de entrega #{v.numero}</b><span className="text-mute">{new Date(v.fecha).toLocaleString("es-VE")}</span></div>
+      <p className="text-sm">Cliente: {v.cliente} · {nombreMetodo(v.metodo_pago)}{v.cajero_nombre && ` · Atendió ${v.cajero_nombre}`}</p>
+      <table className="w-full text-sm num">
+        <tbody>
+          {v.items.map((l) => (
+            <tr key={l.producto} className="border-t border-linea"><td className="py-1.5 pr-2">{l.cantidad} x {l.nombre}</td><td className="text-right whitespace-nowrap">{usd(l.precio_usd * l.cantidad)}</td></tr>
+          ))}
+          <tr className="border-t border-linea text-mute"><td className="py-1">Subtotal</td><td className="text-right">{usd(v.subtotal_usd)}</td></tr>
+          <tr className="text-mute"><td className="py-1">IVA {tienda.iva_pct}%</td><td className="text-right">{usd(v.iva_usd)}</td></tr>
+          <tr className="text-lg font-bold"><td className="py-1">Total</td><td className="text-right">{usd(v.total_usd)}</td></tr>
+          <tr className="text-mute"><td>Bs a tasa BCV {v.tasa_bcv.toFixed(2)}</td><td className="text-right">{bs(v.total_usd * v.tasa_bcv)}</td></tr>
+        </tbody>
+      </table>
+      <p className="text-xs text-mute">No es factura fiscal.</p>
+    </div>
+  );
+}
+
+export function AccionesTicket({ venta: v }: { venta: Venta }) {
+  const { tienda } = useApp();
+  const texto = textoNota(v, tienda);
+  const tel = v.telefono.replace(/\D/g, "").replace(/^0/, "58");
+  return (
+    <div className="no-imprimir grid grid-cols-3 gap-2">
+      <a className="boton bg-[#25d366] text-[#0b2e17]" target="_blank" rel="noreferrer" href={`https://wa.me/${tel}?text=${encodeURIComponent(texto)}`}><IcWhatsapp />WhatsApp</a>
+      <a className="boton-suave" href={`mailto:${v.correo}?subject=${encodeURIComponent(`Nota de entrega #${v.numero} · ${tienda.nombre}`)}&body=${encodeURIComponent(texto)}`}><IcCorreo />Correo</a>
+      <button className="boton-suave" onClick={() => print()}><IcImprimir />Imprimir</button>
     </div>
   );
 }

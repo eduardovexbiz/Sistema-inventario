@@ -20,7 +20,7 @@ No hay que instalar nada más en la PC de la tienda: ni Node, ni base de datos a
 2. Descomprimir la carpeta `inventario` en la PC de la tienda, por ejemplo en `C:\inventario`.
 3. Doble clic en `iniciar.bat`. Se abre una ventana negra que no se debe cerrar.
 4. En esa PC abrir `http://localhost:8090`. En los teléfonos: `http://IP-DE-LA-PC:8090` (la IP se ve con `ipconfig`).
-5. Cuenta de demostración: `dueno@demo.local` / `demo12345`. **Cambiar la clave** al instalar.
+5. Cuentas de demostración: dueño `dueno@demo.local` / `demo12345` y cajero `caja@demo.local` / `caja12345`. **Cambiar las claves** al instalar. El dueño crea más cuentas en Ajustes → Usuarios.
 6. Panel de administración de PocketBase (crear usuarios, ver datos): `http://localhost:8090/_/`. La primera vez pide crear la cuenta de administrador.
 
 Para una tienda real sin los datos de Morrocoy, borrar `pb_migrations/1765000001_datos_ejemplo.js` antes del primer arranque.
@@ -34,7 +34,8 @@ Para una tienda real sin los datos de Morrocoy, borrar `pb_migrations/1765000001
 | `tasas` | Historial de tasas BCV y Binance |
 | `categorias` | Categorías de la tienda y su equivalente en la taxonomía Vexbiz |
 | `atributos` | Atributos que crea la tienda (cada uno es una columna más) |
-| `productos` | Código, precios en USD, IVA, stock, foto y valores de atributos |
+| `plantillas` | Grupos de atributos por tipo de producto (Aceites, Filtros…) |
+| `productos` | Código, precios en USD, IVA, stock, foto, valores de atributos, fecha de agregado (automática) y último restock (opcional) |
 | `ventas` | Notas de entrega con sus líneas, totales y tasas del momento |
 | `movimientos` | Cada cambio de stock (ventas, entradas, ajustes) |
 
@@ -42,11 +43,15 @@ Permisos: el cajero vende y consulta; el encargado además edita productos y tas
 
 ## Pantallas
 
-- **Inicio:** ventas del día, tickets, stock bajo, ventas de la semana, más vendidos, tasas editables y últimas ventas.
-- **Productos:** búsqueda, categorías, vista en lista o cuadrícula. En teléfono la lista muestra foto, nombre, USD, Bs BCV, Bs BCV con IVA y atributos clave, sin scroll lateral.
-- **Ficha:** precios en USD, BCV y Binance con y sin IVA, existencia, atributos y edición (incluye "+ Atributo").
+- **Entrar:** cada equipo o teléfono nuevo pide correo y clave; la sesión queda abierta hasta tocar Salir.
+- **Inicio:** ventas del día, tickets, stock bajo, ventas de la semana, más vendidos, tasas editables y últimas ventas. Ventas y Tickets abren la pantalla de Ventas.
+- **Productos:** búsqueda, categorías, vista en lista o cuadrícula, orden (más vendidos, precio, recientes, último restock, existencia) y filtros (marca, existencia, rango de precio, atributo).
+- **Ficha:** precios en USD, BCV y Binance con y sin IVA, existencia, atributos, fechas de agregado y restock. Editar y Duplicar.
+- **Editar producto:** plantillas de atributos, quitar atributos con la ×, agregar existentes o crear nuevos, y guardar el grupo como plantilla.
 - **Caja:** pensada para lector de código de barras y teclado. `Ctrl K` buscar, `F2` cobrar, `F8` vaciar, `Alt 1..6` método de pago, `Enter` confirmar. Genera la nota de entrega para WhatsApp, correo o impresión.
-- **Ajustes:** logo (los colores de la app se calculan solos a partir del logo), datos de la tienda e IVA.
+- **Ventas:** un día a la vez: total en USD y Bs, IVA, tickets, ticket promedio, totales por método de pago y cada venta con su ticket.
+- **Ajustes (solo dueño):** logo (los colores se calculan solos), paletas sugeridas, datos de la tienda, IVA, usuarios, atributos y plantillas.
+- **Modo claro u oscuro:** en el menú de cada equipo (automático, claro u oscuro).
 
 ## Para programadores
 

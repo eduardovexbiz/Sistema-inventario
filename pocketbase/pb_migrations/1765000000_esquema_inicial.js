@@ -27,7 +27,8 @@ migrate(
     // Datos de la tienda (un solo registro): nombre, logo, colores, IVA.
     app.save(new Collection({
       type: "base", name: "tienda",
-      listRule: AUTH, viewRule: AUTH, updateRule: DUENO, createRule: null, deleteRule: null,
+      // Público para que la pantalla de entrada muestre el logo y los colores.
+      listRule: "", viewRule: "", updateRule: DUENO, createRule: null, deleteRule: null,
       fields: [
         { name: "nombre", type: "text", required: true },
         { name: "lema", type: "text" },
@@ -81,6 +82,17 @@ migrate(
       ],
     }));
 
+    // Plantillas de atributos por tipo de producto (Aceites, Filtros…).
+    app.save(new Collection({
+      type: "base", name: "plantillas",
+      listRule: AUTH, viewRule: AUTH, createRule: EDITOR, updateRule: EDITOR, deleteRule: EDITOR,
+      fields: [
+        { name: "nombre", type: "text", required: true },
+        { name: "atributos", type: "relation", collectionId: app.findCollectionByNameOrId("atributos").id, maxSelect: 100 },
+        ...fechas(),
+      ],
+    }));
+
     const productos = new Collection({
       type: "base", name: "productos",
       listRule: AUTH, viewRule: AUTH, createRule: EDITOR, updateRule: EDITOR, deleteRule: DUENO,
@@ -100,6 +112,8 @@ migrate(
         { name: "atributos", type: "json" },
         { name: "vexbiz_categoria", type: "text" },
         { name: "activo", type: "bool" },
+        // Fecha del último restock (opcional). La fecha de agregado es "created".
+        { name: "ultimo_restock", type: "date" },
         ...fechas(),
       ],
       indexes: ["CREATE UNIQUE INDEX idx_productos_codigo ON productos (codigo)", "CREATE INDEX idx_productos_nombre ON productos (nombre)"],
@@ -147,7 +161,7 @@ migrate(
     }));
   },
   (app) => {
-    for (const n of ["movimientos", "ventas", "productos", "atributos", "categorias", "tasas", "tienda"]) {
+    for (const n of ["movimientos", "ventas", "productos", "plantillas", "atributos", "categorias", "tasas", "tienda"]) {
       app.delete(app.findCollectionByNameOrId(n));
     }
     const users = app.findCollectionByNameOrId("users");
