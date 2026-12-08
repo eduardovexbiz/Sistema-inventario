@@ -67,6 +67,8 @@ export interface Producto {
   stock_min: number;
   unidad: string;
   foto: string;
+  /** Miniatura para listas (en el servidor la genera PocketBase). */
+  foto_mini: string;
   /** Valores de atributos, por id de atributo. */
   atributos: Record<string, string>;
   /** Categoría de la taxonomía Vexbiz para sincronizar más adelante (opcional). */

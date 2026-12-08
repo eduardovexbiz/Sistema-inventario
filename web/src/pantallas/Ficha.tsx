@@ -6,6 +6,7 @@ import { ir, useApp } from "../ui/contexto";
 import { Foto } from "../ui/Foto";
 import { IcAtras, IcCaja, IcCopiar, IcLapiz, IcX } from "../ui/iconos";
 import { fechaCorta } from "./Productos";
+import { TomarFoto } from "../ui/TomarFoto";
 
 const hoy = () => {
   const d = new Date();
@@ -14,7 +15,7 @@ const hoy = () => {
 
 const vacio = (categoria: string): Producto => ({
   id: "", codigo: "", nombre: "", marca: "", categoria, precio_usd: 0, costo_usd: 0, aplica_iva: true,
-  stock: 0, stock_min: 0, unidad: "und", foto: "", atributos: {}, vexbiz_categoria: "", activo: true, creado: "", ultimo_restock: "",
+  stock: 0, stock_min: 0, unidad: "und", foto: "", foto_mini: "", atributos: {}, vexbiz_categoria: "", activo: true, creado: "", ultimo_restock: "",
 });
 
 export function Ficha({ id, copiaDe }: { id?: string; copiaDe?: string }) {
@@ -25,7 +26,7 @@ export function Ficha({ id, copiaDe }: { id?: string; copiaDe?: string }) {
     const base = copiaDe && app.productos.find((x) => x.id === copiaDe);
     if (!base) return vacio(app.categorias[0]?.id ?? "");
     // Duplicar: se copian marca, categoría, precios y atributos; código y existencia quedan en blanco.
-    return { ...base, id: "", codigo: "", nombre: base.nombre + " (copia)", stock: 0, foto: "", creado: "", ultimo_restock: "" };
+    return { ...base, id: "", codigo: "", nombre: base.nombre + " (copia)", stock: 0, foto: "", foto_mini: "", creado: "", ultimo_restock: "" };
   }, [id, copiaDe, nuevo, app.productos, app.categorias]);
   const [editando, setEditando] = useState(nuevo);
 
@@ -37,7 +38,17 @@ export function Ficha({ id, copiaDe }: { id?: string; copiaDe?: string }) {
 }
 
 function Vista({ p, onEditar }: { p: Producto; onEditar(): void }) {
-  const { tasas, tienda, categorias, atributos, puedeEditar, setCarrito, aviso } = useApp();
+  const { tasas, tienda, categorias, atributos, puedeEditar, setCarrito, aviso, recargar } = useApp();
+
+  async function cambiarFoto(f: File) {
+    try {
+      await backend.guardarProducto(p, f);
+      await recargar();
+      aviso("Foto guardada");
+    } catch (err) {
+      aviso("No se pudo guardar la foto: " + (err instanceof Error ? err.message : err));
+    }
+  }
   const ci = conIva(p, tienda.iva_pct);
   const filas: [string, number][] = p.aplica_iva ? [["Sin IVA", p.precio_usd], ["Con IVA", ci]] : [["Exento de IVA", p.precio_usd]];
   const cat = categorias.find((c) => c.id === p.categoria);
@@ -62,7 +73,10 @@ function Vista({ p, onEditar }: { p: Producto; onEditar(): void }) {
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="tarjeta col-span-2 md:row-span-2">
-          <Foto p={p} tam="w-full aspect-[16/10] mb-4" grande />
+          <div className="relative mb-4">
+            <Foto p={p} tam="w-full aspect-[16/10]" grande />
+            {puedeEditar && <div className="absolute right-3 bottom-3"><TomarFoto compacto onFoto={cambiarFoto} /></div>}
+          </div>
           <h1 className="text-2xl md:text-3xl font-extrabold">{p.nombre}</h1>
           <p className="text-mute">{p.marca} · {cat?.nombre} · Código <span className="num">{p.codigo}</span></p>
         </div>
@@ -109,6 +123,7 @@ function Editor({ inicial, onListo }: { inicial: Producto; onListo(g?: Producto)
   const { categorias, atributos, plantillas, tienda, tasas, recargar, aviso } = useApp();
   const [p, setP] = useState(inicial);
   const [foto, setFoto] = useState<File>();
+  const vistaFoto = useMemo(() => (foto ? URL.createObjectURL(foto) : ""), [foto]);
   const [guardando, setGuardando] = useState(false);
   const [nuevoAtr, setNuevoAtr] = useState<{ nombre: string; tipo: TipoAtributo; clave: boolean } | null>(null);
   const [nombrePlantilla, setNombrePlantilla] = useState<string | null>(null);
@@ -196,12 +211,14 @@ function Editor({ inicial, onListo }: { inicial: Producto; onListo(g?: Producto)
             </select>
           </Campo>
           <Campo t="Categoría Vexbiz (opcional)"><input className="campo" placeholder={categorias.find((c) => c.id === p.categoria)?.vexbiz} value={p.vexbiz_categoria} onChange={(e) => cambiar("vexbiz_categoria", e.target.value)} /></Campo>
-          <Campo t="Foto" ancho>
-            <div className="flex items-center gap-3">
-              {foto ? <img src={URL.createObjectURL(foto)} alt="" className="size-14 rounded-xl object-cover" /> : <Foto p={p} />}
-              <input type="file" accept="image/*" capture="environment" className="text-sm" onChange={(e) => setFoto(e.target.files?.[0])} />
+          <div className="sm:col-span-2 space-y-1">
+            <span className="etiqueta">Foto</span>
+            <div className="flex items-center gap-3 flex-wrap">
+              {vistaFoto ? <img src={vistaFoto} alt="" className="size-20 rounded-xl object-cover" /> : <Foto p={p} tam="size-20" />}
+              <TomarFoto onFoto={setFoto} />
             </div>
-          </Campo>
+            <p className="text-xs text-mute">En el teléfono abre la cámara. La foto se reduce y se guarda en la PC de la tienda al tocar Guardar.</p>
+          </div>
         </div>
         <div className="tarjeta grid grid-cols-2 gap-3 content-start">
           <h3 className="col-span-2 font-bold">Precio y existencia</h3>

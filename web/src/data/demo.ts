@@ -196,6 +196,7 @@ export function crearDemo(): Backend {
         creado: p.creado || new Date().toISOString(),
         ...(foto ? { foto: await leerArchivo(foto) } : {}),
       };
+      listo.foto_mini = listo.foto;
       const i = e.productos.findIndex((x) => x.id === listo.id);
       if (i >= 0) e.productos[i] = listo;
       else e.productos.push(listo);

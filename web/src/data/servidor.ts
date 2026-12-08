@@ -14,6 +14,7 @@ export function crearServidor(url = window.location.origin): Backend {
   const aProducto = (r: RecordModel): Producto => ({
     ...(r as unknown as Producto),
     foto: archivo(r, "foto"),
+    foto_mini: r.foto ? pb.files.getURL(r, r.foto, { thumb: "200x200" }) : "",
     atributos: r.atributos || {},
     creado: r.created,
     ultimo_restock: (r.ultimo_restock || "").slice(0, 10),
@@ -23,7 +24,7 @@ export function crearServidor(url = window.location.origin): Backend {
   const formulario = (datos: Record<string, unknown>, campoArchivo?: string, f?: File) => {
     const fd = new FormData();
     for (const [k, v] of Object.entries(datos)) {
-      if (k === "id" || k === "creado" || k === campoArchivo) continue;
+      if (k === "id" || k === "creado" || k === "foto_mini" || k === campoArchivo) continue;
       fd.append(k, typeof v === "object" ? JSON.stringify(v) : String(v));
     }
     if (campoArchivo && f) fd.append(campoArchivo, f);

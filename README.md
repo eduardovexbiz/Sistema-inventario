@@ -47,7 +47,7 @@ Permisos: el cajero vende y consulta; el encargado además edita productos y tas
 - **Inicio:** ventas del día, tickets, stock bajo, ventas de la semana, más vendidos, tasas editables y últimas ventas. Ventas y Tickets abren la pantalla de Ventas.
 - **Productos:** búsqueda, categorías, vista en lista o cuadrícula, orden (más vendidos, precio, recientes, último restock, existencia) y filtros (marca, existencia, rango de precio, atributo).
 - **Ficha:** precios en USD, BCV y Binance con y sin IVA, existencia, atributos, fechas de agregado y restock. Editar y Duplicar.
-- **Editar producto:** plantillas de atributos, quitar atributos con la ×, agregar existentes o crear nuevos, y guardar el grupo como plantilla.
+- **Editar producto:** foto con la cámara del teléfono (se reduce a 1200 px y se guarda en la PC de la tienda; las listas usan miniaturas), plantillas de atributos, quitar atributos con la ×, agregar existentes o crear nuevos, y guardar el grupo como plantilla.
 - **Caja:** pensada para lector de código de barras y teclado. `Ctrl K` buscar, `F2` cobrar, `F8` vaciar, `Alt 1..6` método de pago, `Enter` confirmar. Genera la nota de entrega para WhatsApp, correo o impresión.
 - **Ventas:** un día a la vez: total en USD y Bs, IVA, tickets, ticket promedio, totales por método de pago y cada venta con su ticket.
 - **Ajustes (solo dueño):** logo (los colores se calculan solos), paletas sugeridas, datos de la tienda, IVA, usuarios, atributos y plantillas.
